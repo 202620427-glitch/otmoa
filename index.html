@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e8f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="옷모아">
+<link rel="manifest" href="manifest.json">
+<title>옷모아 | 내 옷장 AI 코디</title>
+<style>
+:root{--bg:#fff9fc;--panel:#fff;--ink:#443943;--muted:#887d87;--accent:#e8a9c5;--soft:#f9eaf1;--line:#f0dce6;--shadow:0 8px 28px #6f3b5610;--font: "Pretendard","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:5;background:#fffafdeF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px max(16px,calc((100vw - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:900;font-size:22px;letter-spacing:-1px;color:#bd7899}.brand small{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}.navbtn,.chip{background:var(--soft);color:var(--ink);padding:9px 12px;border-radius:999px;font-size:13px}
+.navbtn.active,.primary{background:var(--accent);color:#fff;font-weight:700}
+main{max-width:980px;margin:auto;padding:22px 15px 70px}
+.hero{background:linear-gradient(130deg,#f9e7f0,#f0eafa 55%,#e8f3f5);border-radius:25px;padding:25px 22px;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 7px;letter-spacing:-1px}.sub{color:#776b79;line-height:1.55;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+h2{font-size:18px;margin:0;letter-spacing:-.5px}h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+button.primary,.secondary,.danger{padding:11px 15px;border-radius:13px}
+.secondary{background:var(--soft);color:var(--ink)}.danger{background:#fff0f0;color:#b75d68}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 6px}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
+.filters button{white-space:nowrap}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;min-width:0}
+.item img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#faf4f7;display:block}
+.placeholder{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(135deg,#fff1f6,#f1effb);font-size:42px}
+.itembody{padding:10px}.itembody strong{display:block;font-size:14px;overflow-wrap:anywhere}.itembody small{color:var(--muted)}
+.itemactions{display:flex;gap:6px;margin-top:8px}.itemactions button{flex:1;padding:7px 4px;border-radius:9px;background:var(--soft);font-size:12px}
+.outfit{background:linear-gradient(145deg,#fff,#fff7fb);border:1px solid var(--line);border-radius:20px;padding:15px}
+.outfitgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}
+.outfitpiece{min-width:0;text-align:center}.outfitpiece img,.outfitpiece .placeholder{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}.outfitpiece .placeholder{font-size:25px}.outfitpiece small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.hidden{display:none!important}
+.modalback{position:fixed;inset:0;background:#30232d77;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modalback.show{display:flex}.modal{background:var(--bg);border-radius:23px 23px 18px 18px;padding:20px;width:min(100%,520px);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center}
+#photoPreview{width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:#faf4f7;margin-top:8px}
+.themegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.swatch{height:42px;border-radius:12px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.savedrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:650px){.items{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.modalback{align-items:center}.outfitgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:380px){header{align-items:flex-start;flex-direction:column}.navbtn{padding:8px 10px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">옷모아 <small>내 옷장 기반 코디 추천</small></div>
+ <nav><button class="navbtn active" data-go="closet">내 옷장</button><button class="navbtn" data-go="styling">코디 추천</button><button class="navbtn" data-go="saved">저장한 룩</button><button class="navbtn" data-go="settings">설정</button></nav>
+</header>
+<main>
+ <section class="hero">
+  <h1>오늘은 뭘 입을까? 🌷</h1>
+  <p class="sub">내 옷장에서 꺼내 완성하는 오늘의 플랫레이 코디북<br>사진을 등록하고 나만의 옷장을 만들어 보세요.</p>
+ </section>
+
+ <section id="closet">
+  <div class="sectionhead"><div><h2>내 옷장</h2><span class="muted" id="count">0벌 보유</span></div><button class="primary" id="addOpen">＋ 옷 등록</button></div>
+  <div class="filters" id="filters"></div>
+  <div id="empty" class="card muted" style="text-align:center;padding:35px 15px">👚<br><br>아직 등록된 옷이 없어요.<br>사진을 올려 나만의 옷장을 채워보세요!</div>
+  <div class="items" id="itemList"></div>
+ </section>
+
+ <section id="styling" class="hidden">
+  <div class="card">
+   <h2>맞춤 코디 추천</h2><p class="muted">날씨와 원하는 분위기를 선택하면 내 옷장 아이템으로 코디를 조합해요.</p>
+   <label>오늘의 날씨</label><select id="weather"><option value="추움">❄️ 추움</option><option value="선선" selected>🌤️ 선선</option><option value="비">🌧️ 비</option><option value="더움">☀️ 더움</option></select>
+   <label>원하는 스타일</label><select id="vibe"><option>상관없음</option><option>캐주얼</option><option>러블리</option><option>미니멀</option><option>시크</option><option>편안한 데일리</option></select>
+   <label>상황 (선택)</label><input id="occasion" placeholder="예: 학교, 친구 만나기, 나들이">
+   <button class="primary" id="recommend" style="width:100%;margin-top:14px">✨ 내 옷으로 코디 추천</button>
+  </div>
+  <div id="recommendArea" class="muted card" style="text-align:center">옷을 등록한 뒤 코디 추천을 눌러보세요!</div>
+ </section>
+
+ <section id="saved" class="hidden">
+  <div class="sectionhead"><h2>저장된 룩</h2><span class="muted" id="savedCount">0개</span></div>
+  <div id="savedList" class="card muted">마음에 드는 코디를 저장해 두세요.</div>
+ </section>
+
+ <section id="settings" class="hidden">
+  <div class="card">
+   <h2>파스텔 테마</h2><p class="muted">마음에 드는 색상을 골라보세요.</p>
+   <div class="themegrid" id="themes"></div>
+   <label>글꼴 스타일</label><select id="fontChoice"><option value=' "Pretendard","Apple SD Gothic Neo",sans-serif'>기본 깔끔체</option><option value=' "Apple SD Gothic Neo",sans-serif'>애플 고딕</option><option value='serif'>명조체</option><option value=' "Trebuchet MS",sans-serif'>둥근 영문체</option><option value='monospace'>모노체</option></select>
+   <button class="primary" id="saveSettings" style="width:100%;margin-top:14px">설정 완료</button>
+  </div>
+  <div class="card"><h2>옷모아 계정</h2><p class="muted">현재 버전은 별도 회원 서버 없이 이 기기의 브라우저에 옷장과 코디를 저장합니다. 브라우저 데이터 삭제 시 내용이 사라질 수 있어요.</p><label>닉네임</label><input id="nickname" placeholder="닉네임"><button class="secondary" id="saveNick" style="width:100%;margin-top:10px">닉네임 저장</button></div>
+ </section>
+ <footer>옷모아 · 내 옷장에서 시작하는 오늘의 코디 🌸</footer>
+</main>
+
+<div class="modalback" id="modal">
+ <div class="modal">
+  <div class="modalhead"><h2>새 옷 등록하기</h2><button class="secondary" id="closeModal">닫기</button></div>
+  <label>아이템 사진</label><input type="file" id="photo" accept="image/*" capture="environment">
+  <img id="photoPreview" class="hidden" alt="사진 미리보기">
+  <label>카테고리</label><select id="category"><option>상의</option><option>하의</option><option>아우터</option><option>신발</option><option>가방</option><option>악세사리</option></select>
+  <label>옷 이름 *</label><input id="itemName" placeholder="예: 하늘색 니트">
+  <label>스타일 / 계절 키워드</label><input id="tags" placeholder="예: 캐주얼, 봄, 러블리">
+  <div class="row" style="margin-top:16px"><button class="secondary" id="cancelAdd">취소</button><button class="primary" id="saveItem">옷장에 추가하기</button></div>
+ </div>
+</div>
+<script>
+const CATS=["All","상의","하의","아우터","신발","가방","악세사리"];
+const themes=[
+ {name:"핑크",bg:"#fff9fc",panel:"#fff",accent:"#e8a9c5",soft:"#f9eaf1",line:"#f0dce6"},
+ {name:"라벤더",bg:"#faf8ff",panel:"#fff",accent:"#b9a8df",soft:"#f0ebfb",line:"#e5def5"},
+ {name:"민트",bg:"#f6fffc",panel:"#fff",accent:"#8fcdbd",soft:"#e7f7f1",line:"#d8eee6"},
+ {name:"하늘",bg:"#f6fbff",panel:"#fff",accent:"#91bfdf",soft:"#e8f4fc",line:"#d9eaf5"},
+ {name:"레몬",bg:"#fffef5",panel:"#fff",accent:"#d8c66d",soft:"#faf6dc",line:"#eee8c5"},
+ {name:"피치",bg:"#fff8f4",panel:"#fff",accent:"#e7aa91",soft:"#faece5",line:"#f1ddd2"},
+ {name:"코랄",bg:"#fff8f8",panel:"#fff",accent:"#e89b9e",soft:"#fae9e9",line:"#f0dada"},
+ {name:"그레이",bg:"#fafafa",panel:"#fff",accent:"#aaaeb9",soft:"#eff0f3",line:"#e4e5e9"},
+ {name:"크림",bg:"#fffdf7",panel:"#fff",accent:"#c8ae83",soft:"#f5efdf",line:"#eae1cf"},
+ {name:"블루베리",bg:"#f8f8ff",panel:"#fff",accent:"#999ed0",soft:"#eceefe",line:"#dfe2f5"}
+];
+let items=JSON.parse(localStorage.getItem("otmoa_items")||"[]");
+let looks=JSON.parse(localStorage.getItem("otmoa_looks")||"[]");
+let activeCat="All", photoData="";
+const $=id=>document.getElementById(id);
+const persist=()=>{localStorage.setItem("otmoa_items",JSON.stringify(items));localStorage.setItem("otmoa_looks",JSON.stringify(looks));};
+function setTheme(t){for(const k of ["bg","panel","accent","soft","line"])document.documentElement.style.setProperty("--"+k,t[k]);}
+function go(name){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$(name).classList.remove("hidden");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.go===name));if(name==="saved")renderSaved();}
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function renderFilters(){$("filters").innerHTML=CATS.map(c=>`<button class="chip ${activeCat===c?"primary":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderFilters();renderItems();});}
+function renderItems(){
+ const list=items.filter(x=>activeCat==="All"||x.category===activeCat);
+ $("count").textContent=items.length+"벌 보유";$("empty").classList.toggle("hidden",list.length>0);
+ $("itemList").innerHTML=list.map(x=>`<article class="item">${x.photo?`<img src="${x.photo}" alt="${esc(x.name)}">`:`<div class="placeholder">${emoji(x.category)}</div>`}<div class="itembody"><strong>${esc(x.name)}</strong><small>${x.category} · ${esc(x.tags||"키워드 없음")}</small><div class="itemactions"><button onclick="editItem('${x.id}')">수정</button><button onclick="deleteItem('${x.id}')">삭제</button></div></div></article>`).join("");
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function emoji(c){return {상의:"👚",하의:"👖",아우터:"🧥",신발:"👟",가방:"👜",악세사리:"✨"}[c]||"👗";}
+function openModal(){photoData="";$("photo").value="";$("photoPreview").classList.add("hidden");$("itemName").value="";$("tags").value="";$("saveItem").dataset.edit="";$("modal").classList.add("show");}
+$("addOpen").onclick=openModal;$("closeModal").onclick=$("cancelAdd").onclick=()=>$("modal").classList.remove("show");
+$("photo").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photoData=r.result;$("photoPreview").src=photoData;$("photoPreview").classList.remove("hidden");};r.readAsDataURL(f);};
+$("saveItem").onclick=()=>{const name=$("itemName").value.trim();if(!name){alert("옷 이름을 입력해 주세요.");return;}const edit=$("saveItem").dataset.edit;const obj={id:edit||String(Date.now()),name,category:$("category").value,tags:$("tags").value.trim(),photo:photoData||(edit?items.find(x=>x.id===edit)?.photo:"")};if(edit)items=items.map(x=>x.id===edit?obj:x);else items.push(obj);persist();$("modal").classList.remove("show");renderItems();};
+window.deleteItem=id=>{if(confirm("이 옷을 삭제할까요?")){items=items.filter(x=>x.id!==id);persist();renderItems();}};
+window.editItem=id=>{const x=items.find(y=>y.id===id);openModal();$("itemName").value=x.name;$("category").value=x.category;$("tags").value=x.tags||"";photoData=x.photo||"";if(photoData){$("photoPreview").src=photoData;$("photoPreview").classList.remove("hidden");}$("saveItem").dataset.edit=id;};
+function choose(cat,weather){let a=items.filter(x=>x.category===cat);if(cat==="아우터"&&weather==="더움")return null;if(cat==="아우터"&&weather==="추움"&&!a.length)return null;if(cat==="아우터"&&weather==="비"&&!a.length)return null;return a.length?a[Math.floor(Math.random()*a.length)]:null;}
+function recommend(){
+ const weather=$("weather").value,vibe=$("vibe").value,occasion=$("occasion").value.trim();
+ const selected=["아우터","상의","하의","신발","가방","악세사리"].map(c=>choose(c,weather)).filter(Boolean);
+ const core=["상의","하의","신발"];
+ if(!core.every(c=>selected.some(x=>x.category===c))){$("recommendArea").innerHTML="코디를 추천하려면 최소한 상의·하의·신발을 한 벌씩 등록해 주세요. 가방과 악세사리도 추가하면 더 풍성해져요.";return;}
+ const parts=selected.map(x=>`<div class="outfitpiece">${x.photo?`<img src="${x.photo}" alt="${esc(x.name)}">`:`<div class="placeholder">${emoji(x.category)}</div>`}<small>${x.category}<br><b>${esc(x.name)}</b></small></div>`).join("");
+ const id=String(Date.now());
+ const description=`${weather} 날씨에 ${vibe==="상관없음"?"자연스럽게":vibe+" 분위기로"} 맞춘 코디예요.${occasion?" "+esc(occasion)+"에 입기 좋은 조합으로 골랐어요.":""} 등록한 아이템을 기준으로 조합했어요.`;
+ $("recommendArea").innerHTML=`<div class="outfit"><div class="sectionhead"><h2>오늘의 코디 룩북</h2><span class="muted">#플랫레이코디</span></div><div class="outfitgrid">${parts}</div><p class="muted">${description}</p><div class="row"><button class="secondary" id="again">다시 추천</button><button class="primary" id="saveLook">♡ 코디 저장</button></div></div>`;
+ $("again").onclick=recommend;$("saveLook").onclick=()=>{looks.unshift({id,weather,vibe,occasion,items:selected.map(x=>x.id),description});persist();alert("코디를 저장했어요!");};
+}
+$("recommend").onclick=recommend;
+function renderSaved(){
+ $("savedCount").textContent=looks.length+"개";
+ $("savedList").innerHTML=looks.length?looks.map(l=>{let chosen=l.items.map(id=>items.find(x=>x.id===id)).filter(Boolean);return `<div class="savedrow"><div><b>${esc(l.vibe)} 코디</b><div class="muted">${l.weather} · ${chosen.map(x=>esc(x.name)).join(", ")}</div></div><button class="danger" onclick="removeLook('${l.id}')">삭제</button></div>`}).join(""):"마음에 드는 코디를 저장해 두세요.";
+}
+window.removeLook=id=>{looks=looks.filter(x=>x.id!==id);persist();renderSaved();};
+$("themes").innerHTML=themes.map((t,i)=>`<button class="swatch" title="${t.name}" aria-label="${t.name}" style="background:${t.accent}" data-theme="${i}"></button>`).join("");
+let selectedTheme=0;document.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{selectedTheme=+b.dataset.theme;setTheme(themes[selectedTheme]);});
+$("saveSettings").onclick=()=>{localStorage.setItem("otmoa_theme",String(selectedTheme));localStorage.setItem("otmoa_font",$("fontChoice").value);alert("설정을 저장했어요!");};
+$("saveNick").onclick=()=>{localStorage.setItem("otmoa_nick",$("nickname").value);alert("닉네임을 저장했어요!");};
+function init(){renderFilters();renderItems();const t=+(localStorage.getItem("otmoa_theme")||0);selectedTheme=t;setTheme(themes[t]||themes[0]);const f=localStorage.getItem("otmoa_font");if(f){$("fontChoice").value=f;document.documentElement.style.setProperty("--font",f);} $("fontChoice").onchange=e=>document.documentElement.style.setProperty("--font",e.target.value);$("nickname").value=localStorage.getItem("otmoa_nick")||"";}
+init();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
