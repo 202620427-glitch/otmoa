@@ -1,0 +1,9 @@
+{
+  "name": "옷모아 - 내 옷장 코디",
+  "short_name": "옷모아",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff9fc",
+  "theme_color": "#f8e8f0",
+  "icons": []
+}
